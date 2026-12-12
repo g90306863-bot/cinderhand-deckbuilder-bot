@@ -1,0 +1,3 @@
+import {pick} from './rng.js';
+export function generateMap(rng){const acts=[];for(let a=0;a<3;a++){const cols=[];for(let r=0;r<7;r++){const count=r===0||r===6?1:2;cols.push(Array.from({length:count},(_,i)=>({id:`${a}-${r}-${i}`,act:a,row:r,col:i,type:r===6?'boss':r===0?'battle':r===5?'treasure':pick(rng,['battle','battle','elite','rest','event','shop']),links:[]})))}for(let r=0;r<6;r++)for(const n of cols[r]){const next=cols[r+1];n.links=next.length===1?[next[0].id]:next.map(x=>x.id)}acts.push(cols)}return acts}
+export function reachable(map,position){const [a,r,col]=position;return r<0?map[a][0].map(n=>n.id):map[a][r].flatMap(n=>n.col===col?n.links:[])}

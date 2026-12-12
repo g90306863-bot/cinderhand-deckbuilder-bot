@@ -1,0 +1,1 @@
+export function floatAt(el,text,kind='damage'){if(!el)return;const n=document.createElement('b');n.className=`float ${kind}`;n.textContent=text;el.append(n);setTimeout(()=>n.remove(),950)}export function shake(){document.querySelector('#app')?.classList.add('shake');setTimeout(()=>document.querySelector('#app')?.classList.remove('shake'),300)}

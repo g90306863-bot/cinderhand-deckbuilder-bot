@@ -1,0 +1,5 @@
+import {STARTER,cardByName} from './cards.js';import {makeRng} from './rng.js';import {generateMap} from './mapgen.js';
+export function newRun(seed=1){const rng=makeRng(seed);return {seed,rng,map:generateMap(rng),act:0,row:-1,node:-1,screen:'title',player:{hp:70,maxHp:70,block:0,energy:3,maxEnergy:3,burn:0,vulnerable:0,weak:0,strength:0,gold:30},deck:STARTER.map((name,i)=>({uid:`s${i}`,name,upgraded:false})),draw:[],discard:[],hand:[],exhaust:[],enemies:[],relics:[{name:'Warmthstone',glyph:'◉',desc:'Start each fight with 2 Block.'}],potions:[{name:'Mending Draught',desc:'Heal 15 HP.'}],turn:0,floors:0,cardsPlayed:0,damageDealt:0,lastCard:null,selected:null,combatType:'battle',rngFn:rng,log:[]}}
+export function saveShape(s){return {seed:s.seed,act:s.act,row:s.row,node:s.node,player:s.player,deck:s.deck,relics:s.relics,potions:s.potions,gold:s.player.gold,floors:s.floors,cardsPlayed:s.cardsPlayed,damageDealt:s.damageDealt}}
+export const cardName=(c)=>typeof c==='string'?c:c.name;
+export function deckCards(s){return s.deck.map(x=>cardByName(cardName(x)))}
